@@ -163,18 +163,19 @@ function buildSharePayload(name) {
   const cleanName = name.trim() || 'Keluarga & Kerabat Terkasih';
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
   const inviteUrl = `${baseUrl}?to=${encodeURIComponent(cleanName)}`;
-  const text =
-`Kepada Yth. Bapak/Ibu/Saudara/i
-${cleanName}
+        const text = [
+        'Selamat sore.',
+        'Kepada Yth. Bapak/Ibu/Saudara/i',
+        `*${cleanName}*`,
+        '',
+        'Dengan penuh iman dan kerendahan hati, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir dalam *Misa Memule 2 Tahun* wafatnya saudara kami tercinta, *Sdr. Eduardus Giri Warih Lumaksita*.',
+        '',
+        'Klik tautan berikut untuk langsung membuka undangan:',
+        inviteUrl,
+        '',
+        'Atas perhatian, doa, dan kehadiran Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih. Berkah Dalem.'
+      ].join('\n');
 
-Dengan penuh iman, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam Misa Memule 2 Tahun wafatnya Saudara Eduardus Giri Warih Lumaksita.
-
-Hari/Tanggal: Selasa, 5 Januari 2027
-Pukul: 19.00 WIB
-Tempat: Rumah Tabon Wasisto, Sleman
-
-Buka undangan:
-${inviteUrl}`;
   return { cleanName, inviteUrl, text };
 }
 
